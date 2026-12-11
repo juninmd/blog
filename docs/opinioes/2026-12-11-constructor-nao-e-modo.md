@@ -38,7 +38,7 @@ A CLI nasceu de verdade em 29 de outubro, no PR #25. Até ali eu tinha sete bots
 
 Faz sentido. Um bot de digest que roda o ciclo completo por padrão é perigoso com erro de digitação: você digita `--digets` querendo só montar a mensagem e, se o parser for frouxo, ele coleta, chama a IA e publica no grupo. O comentário em cima da função diz isso em uma linha: "Argumento errado vira erro, não um ciclo completo que envia digest por engano."
 
-O código era este:
+O código era este (versão de antes da correção, em `4f40db0`; o bug está na linha do `MODES[arg]`):
 
 ```ts
 const MODES: Record<string, Mode> = {
@@ -53,7 +53,7 @@ const MODES: Record<string, Mode> = {
 
 for (const arg of argv) {
   if (arg === "--dry-run") dryRun = true;
-  else if (MODES[arg]) modes.add(MODES[arg]);
+  else if (MODES[arg]) modes.add(MODES[arg]); // bug, corrigido no #37: aceita "constructor"
   else return { error: `Argumento desconhecido: ${arg}` };
 }
 ```
