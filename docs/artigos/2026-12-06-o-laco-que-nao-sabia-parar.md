@@ -3,6 +3,7 @@ title: "O laço que não sabia parar"
 description: "O AI Session Monitor guarda 35 dias de histórico num arquivo de até 1 MiB, cortando os pontos mais antigos num laço até caber. Esse laço só terminava porque algo sempre encolhia. Quando nada mais podia encolher, ele girava para sempre, segurando a trava que a interface usa."
 date: 2026-12-06
 categoria: artigos
+formato: bug
 tags: [ai-session-monitor, rust, tauri, laços, casos-de-borda, testes]
 status: publicado
 ia: true

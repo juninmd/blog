@@ -3,6 +3,7 @@ title: "Meu radar esquecia o que nunca tinha me contado"
 description: "O upstream-radar manda no Telegram só as releases que afetam meus repositórios. Em novembro descobri três jeitos de ele transformar uma falha passageira em memória permanente. A regra que tiro disso: estado só se grava depois do efeito."
 date: 2026-12-01
 categoria: opinioes
+formato: bug
 tags: [upstream-radar, bots, telegram, sqlite, idempotencia, agentes-de-ia]
 status: publicado
 ia: true

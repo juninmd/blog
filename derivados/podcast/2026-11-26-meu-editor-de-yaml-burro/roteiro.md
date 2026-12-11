@@ -25,3 +25,10 @@ Dois dias depois: um valor como "sha-0 #rc" tem um `#` dentro das aspas, e o có
 ## Fechamento (3:30–5:00)
 
 Ainda tem uma issue aberta: arquivo com fim de linha do Windows não acha a chave. Mas ali o forge falha alto, sem tocar no arquivo. Essa é a regra que eu tiro: editor burro pode existir, desde que erre alto e nunca baixo. Falha eu vejo no Telegram. Sucesso errado eu só descubro tarde.
+
+## Notas de produção
+
+- Trilha: vinheta curta com som de teclado; cortes secos entre blocos.
+- Sem convidados.
+- Corte sugerido para Shorts: o bug do sidecar, "tudo sincronizado, imagem errada" (correção #24).
+- Links na descrição: https://github.com/juninmd/ghcr-forge e o post no blog.

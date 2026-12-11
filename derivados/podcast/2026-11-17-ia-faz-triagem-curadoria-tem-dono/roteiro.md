@@ -29,3 +29,10 @@ Três coisas: trocar "curadoria" por "triagem" na descrição do fast-news, cria
 **[Fechamento, trilha sobe]**
 
 Todo post do blog tem um aviso dizendo que foi escrito e revisado por IA. Se esse aviso um dia mentir, a confiança vai embora. O link do texto está na descrição. Até a próxima.
+
+## Notas de produção
+
+- Trilha: a mesma lo-fi instrumental dos outros episódios, baixa sob a fala; sobe só na abertura e no fechamento.
+- Sem convidados.
+- Corte para redes (até 60 s): Bloco 2 (triagem x curadoria) termina bem com "o erro das seis da manhã fica lá".
+- Na descrição: link do post, do fast-news e do AGENTS.md do blog.

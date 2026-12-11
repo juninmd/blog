@@ -25,3 +25,9 @@ Mais dois bugs de tempo: o fim do tempo usava um callback velho e salvava placar
 ## Fechamento (4:15–5:00)
 
 Nenhum desses era erro de regra do jogo. Era estado mentindo e timer sem dono. Se existe uma fase entre rodadas, ela merece nome na máquina de estados: sem nome explícito, estados como WAITING_FOR_INPUT são usados erroneamente, gerando bugs de lógica.
+## Notas de produção
+
+- Trilha: bipes de Genius nas transições entre os bugs.
+- Sem convidados.
+- Corte para Shorts: o bug dos pontos de graça (1:30–3:30, só o terceiro bug).
+- Fontes: commits c345e16, a6dd243, fff93b3, dd33f97 e f5306b8 em github.com/juninmd/Gintama-Genius.

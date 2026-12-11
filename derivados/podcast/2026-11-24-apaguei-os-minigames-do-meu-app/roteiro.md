@@ -25,3 +25,10 @@ Uma tela, com a média semanal da ANP para as 5.571 cidades. Sem pesquisa na sua
 ## Fechamento (3:45–5:00)
 
 App de utilidade não precisa me surpreender. Precisa responder rápido e não mentir. O agente fez o que agente sem objetivo faz: adicionou coisas. Dizer o que o app não é, isso é trabalho de dono. O histórico agora é chato de ler, e é o primeiro em que o app abre.
+
+## Notas de produção
+
+- Trilha: vinheta curta com som de bomba de combustível; cortes secos entre blocos.
+- Sem convidados.
+- Corte sugerido para Shorts: o bloco "0,7 não é 0,7" (4,9 / 7 = 0,7000000000000001).
+- Links na descrição: https://github.com/juninmd/etanol-gasolina e o post no blog.

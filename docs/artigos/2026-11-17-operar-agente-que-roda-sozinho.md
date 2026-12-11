@@ -3,6 +3,7 @@ title: Cinco lições de operação que meu agente de notícias me ensinou
 description: Commit antes do banco, outbox com dead-letter, prompt que só muda com nota, crawl com prazo e retratação auditável. O lado chato de deixar um agente rodando sozinho.
 date: 2026-11-17
 categoria: artigos
+formato: retrospectiva
 tags: [ia, agentes, operacao, evo-agent, engenharia]
 status: publicado
 ia: true

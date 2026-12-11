@@ -3,6 +3,7 @@ title: "Ferramenta que apaga não pode adivinhar"
 description: "O Hakai nasceu em 2016 para apagar node_modules que o Windows se recusava a remover. Dez anos depois, as correções mais importantes dele foram todas sobre a mesma coisa: quando estiver em dúvida, não apague."
 date: 2026-11-23
 categoria: opinioes
+formato: bug
 tags: [hakai, cli, nodejs, windows, side-project]
 status: publicado
 ia: true

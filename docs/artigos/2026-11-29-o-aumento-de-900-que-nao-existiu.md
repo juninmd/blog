@@ -3,6 +3,7 @@ title: "O aumento de 900% que nunca aconteceu no meu supermercado"
 description: "No Preço Vivo, meu app que lê o QR code da nota fiscal e acompanha o preço de cada produto, um chocolate subiu 900% no mesmo dia. Não subiu: o atacarejo vendia por unidade e por caixa com o mesmo código. Sobre unidade de medida, média ponderada e um 2,01 litros que virava 2009,9999999999998 mililitros."
 date: 2026-11-29
 categoria: artigos
+formato: bug
 tags: [preco-vivo, nfc-e, bun, sqlite, dados, ponto-flutuante, testes]
 status: publicado
 ia: true

@@ -3,6 +3,7 @@ title: "Ser compatível com M.U.G.E.N é copiar até os defaults que ninguém es
 description: "Meu motor de luta em Rust já lê todos os formatos do M.U.G.E.N. Mesmo assim, personagens carregavam, andavam e nunca atacavam. Ler o arquivo é a parte fácil; a especificação de verdade é o comportamento do motor antigo."
 date: 2026-11-21
 categoria: opinioes
+formato: decisao
 tags: [ultimate-mugen, rust, compatibilidade, jogos, side-project]
 status: publicado
 ia: true

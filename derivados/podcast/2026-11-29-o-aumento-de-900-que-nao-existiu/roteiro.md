@@ -23,3 +23,10 @@ Em novembro, dois bugs pequenos. A busca tinha "café" de exemplo e não achava 
 ## Fechamento (4:00–5:00)
 
 Preço sem unidade é só um número. Linha de cupom não é compra, nota é compra. E medida não combina com float solto. Nenhum desses bugs dava erro na tela, e é isso que os torna perigosos.
+
+## Notas de produção
+
+- Trilha: bip de leitor de código de barras na abertura e no fechamento.
+- Sem convidados.
+- Corte para Shorts: "o atacarejo" (1:30–2:40).
+- Fontes: commits 84c9298, 6d6ccfa, 825bb82 e e3cc633 em github.com/juninmd/preco-vivo.

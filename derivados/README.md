@@ -5,12 +5,12 @@ Material de apoio para transformar posts em **podcast** e **vídeo com motion no
 ```
 derivados/
 ├── podcast/AAAA-MM-DD-slug/
-│   ├── roteiro.md      # texto adaptado para fala
-│   └── notas.md        # trilha, convidados, cortes
+│   └── roteiro.md      # texto adaptado para fala + "## Notas de produção" (trilha, cortes)
 └── video/AAAA-MM-DD-slug/
-    ├── roteiro.md      # narração + marcação de cenas
-    └── storyboard.md   # cenas, textos na tela, assets de motion
+    └── roteiro.md      # tabela tempo | narração | tela/motion (a coluna de tela é o storyboard)
 ```
+
+Um arquivo por mídia. Crie com `npm run derivados -- docs/<categoria>/AAAA-MM-DD-slug.md`, que copia `templates/derivados/` e liga o roteiro no frontmatter do post. Não crie `notas.md` nem `storyboard.md` (o `npm run validar` reprova) e não copie a lista de fontes: ela já está no post.
 
 A pasta usa o mesmo nome do post (`AAAA-MM-DD-slug`). O progresso fica no frontmatter do post:
 

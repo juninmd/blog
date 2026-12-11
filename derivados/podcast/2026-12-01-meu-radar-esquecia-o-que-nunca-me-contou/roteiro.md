@@ -25,3 +25,10 @@ O terceiro juntou tudo. O radar marcava cada release como vista antes de mandar 
 ## Fechamento (3:40–5:00)
 
 A regra que eu tiro: estado só se grava depois do efeito. O custo é receber uma mensagem repetida de vez em quando, e eu aceito. Repetição eu vejo. O que nunca chegou, eu nem sei que faltou.
+
+## Notas de produção
+
+- Trilha: lo-fi discreta; som de notificação do Telegram na abertura e no fechamento.
+- Sem convidados.
+- Cortes para redes: "o registry não muda de ideia" (1:30) e "estado só se grava depois do efeito" (3:40).
+- Fontes no post: commits 01aa4e0, bc80c4f e 0c3437c do juninmd/upstream-radar.

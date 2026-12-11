@@ -3,6 +3,7 @@ title: "Trocar a senha mestra apagava todos os meus códigos 2FA"
 description: "No 2fac, meu gerenciador de 2FA local, a tela de Configurações dizia 'Senha alterada com sucesso!' e o cofre ficava ilegível. O conserto teve um segundo bug escondido na ordem de duas linhas. A lição: em troca de chave, primeiro grava, depois troca."
 date: 2026-11-28
 categoria: artigos
+formato: bug
 tags: [2fac, electron, criptografia, totp, seguranca, testes, agentes-de-ia]
 status: publicado
 ia: true

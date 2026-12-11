@@ -3,6 +3,7 @@ title: "Três versões major num dia: o tokenix ficou menor e melhor"
 description: "Em 1º de dezembro o tokenix foi da v1.3.8 à v3.0.0 em menos de 24 horas, e quase tudo que mudou foi remoção. A minha posição: ferramenta que promete economizar token precisa provar, e o que não prova sai."
 date: 2026-12-02
 categoria: opinioes
+formato: bastidores
 tags: [tokenix, egrix, rust, agentes-de-ia, tokens, benchmark]
 status: publicado
 ia: true

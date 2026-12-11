@@ -3,6 +3,7 @@ title: "O sorteio viciado do meu app de loteria"
 description: "O Lotofácil Facilitador existe para provar que nenhuma estratégia bate o acaso. Só que o acaso dele era viciado: três lugares do código embaralhavam com sort(() => Math.random() - 0.5), e uma das features da Random Forest era escolhida 21% menos que as outras."
 date: 2026-12-07
 categoria: artigos
+formato: bug
 tags: [lotofacil-facilitador, javascript, aleatoriedade, fisher-yates, backtest, testes]
 status: publicado
 ia: true

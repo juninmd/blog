@@ -23,3 +23,9 @@ Uma função `sampleK`: Fisher-Yates parcial, que para depois de k trocas e rece
 ## Fechamento (30s)
 
 A conclusão do README sobreviveu, porque na Lotofácil qualquer conjunto fixo de 15 dezenas tem a mesma média. Mas a "aleatória" não era aleatória. O que eu levo: parecer aleatório não é teste, use a ferramenta certa que o projeto já tem, e quando um modelo parece ter uma opinião, pergunte se ela veio dos dados ou do código.
+
+## Notas de produção
+
+- Trilha: lo-fi discreto; som de globo de bingo girando na abertura; pausa curta depois de "o acaso do app era viciado".
+- Sem convidados.
+- Fontes para a descrição: https://github.com/juninmd/lotofacil-facilitador/commit/4d389fd, https://github.com/juninmd/lotofacil-facilitador/commit/a59afd2, https://github.com/juninmd/lotofacil-facilitador/commit/298e492, https://github.com/juninmd/lotofacil-facilitador/commit/eceebe2, https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort, https://v8.dev/blog/array-sort

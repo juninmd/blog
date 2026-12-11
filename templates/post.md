@@ -3,6 +3,9 @@ title: Título do post
 description: Uma frase que resume o post (vai para a lista e para o SEO).
 date: AAAA-MM-DD
 categoria: artigos # noticias | artigos | opinioes | ideias
+formato: ensaio # bug | decisao | bastidores | tutorial | comparacao | analise | retrospectiva | ensaio | noticia (rode `npm run temas`: não repita o do post anterior)
+# repo: nome-do-repo # repositório principal, se não for o mais citado em fontes
+# revisita: "o que é novo" # só para voltar a um repo já usado (30+ dias depois)
 tags: []
 status: publicado # rascunho = fica no repositório, mas não vai ao ar
 ia: true # true quando o texto foi gerado com IA

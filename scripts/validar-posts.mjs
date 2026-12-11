@@ -1,6 +1,7 @@
 // Confere o frontmatter de todos os posts. Roda no CI de cada PR.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import matter from 'gray-matter'
+import { verificarRepeticao } from './repeticao.mjs'
 
 const categorias = ['noticias', 'artigos', 'opinioes', 'ideias']
 const statusPost = ['rascunho', 'publicado']
@@ -53,6 +54,11 @@ for (const categoria of categorias) {
     }
   }
 }
+
+// Repetição entre posts (tema, formato, commits, título, tiques, derivados, imagens): scripts/repeticao.mjs
+const rep = verificarRepeticao()
+erros.push(...rep.erros)
+avisos.push(...rep.avisos)
 
 if (avisos.length) console.warn(avisos.map((a) => `⚠ ${a}`).join('\n'))
 if (erros.length) {

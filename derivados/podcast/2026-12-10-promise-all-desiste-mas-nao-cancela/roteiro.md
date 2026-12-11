@@ -27,3 +27,10 @@ O bug de verdade: uma série com 20 temporadas, três em voo, a temporada 1 dá 
 Promise em JavaScript não tem cancelamento. Quem desiste é o agregador, não as promessas de dentro. Então todo limitador de concorrência precisa responder: o que acontece com a fila depois do primeiro erro? Parar de iniciar, abortar quem está em voo, ou nunca falhar. A resposta errada é não ter resposta. E o teste certo não pergunta "rejeitou?", ele conta quantas chamadas aconteceram depois.
 
 [Som de TV desligando, fim.]
+
+## Notas de produção
+
+- Trilha: lo-fi discreta; som de controle remoto na abertura e TV desligando no fim.
+- Sem convidados.
+- Cortes para redes: "rejeitar não é parar" (2:20) e "o teste certo conta quantas chamadas aconteceram depois" (4:30).
+- Fontes no post: commits 6fc95f0, 4a1d67d e 0da99e2 do juninmd/nerd-watch; MDN de Promise.all e AbortController.

@@ -24,3 +24,10 @@ Toda versão de uma edição fica guardada. Se o texto está errado demais, tem 
 
 **Fechamento (30 s)**
 Eu achava que o difícil era o prompt. Não é. O difícil é o mesmo de sempre: escrita em dois sistemas, fila que falha, job que estoura prazo. O LLM só deixa o erro mais convincente. O texto completo, com os links, está no blog.
+
+## Notas de produção
+
+- Trilha: a mesma do episódio anterior (lo-fi leve), para marcar a série sobre o evo-agent.
+- Sem convidados.
+- Corte para redes (até 60 s): Bloco 4, o loop do crawl do Reddit.
+- Na descrição, linkar o post, o `OPERATIONS.md` e o ADR 0001 do evo-agent.

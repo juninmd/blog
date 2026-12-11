@@ -3,6 +3,7 @@ title: Quando a notícia vira história, o fast-news pode fazer muito mais
 description: O fast-news já agrupa a mesma notícia de vários veículos numa história. Cinco ideias de produto e automação que saem disso, quase todas sem chamar um LLM.
 date: 2026-11-17
 categoria: ideias
+formato: ensaio
 tags: [fast-news, produto, automacao, noticias, ideias]
 status: publicado
 ia: true

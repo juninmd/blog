@@ -3,6 +3,7 @@ title: "Um crash no meu servidor de CS 1.6 virou um linter de 165 regras"
 description: "Três modos de jogo derrubaram meu servidor de Zombie Plague com o mesmo erro bobo. Em vez de só corrigir, transformei o crash em regra. Foi assim que nasceu o zplint, um linter em Rust para uma linguagem de 2004."
 date: 2026-11-19
 categoria: artigos
+formato: bastidores
 tags: [zplint, cs16, pawn, amxmodx, rust, linter, side-project]
 status: publicado
 ia: true
