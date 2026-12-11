@@ -33,3 +33,10 @@ Quando algo não podia ser apagado, a pasta ficava com o nome temporário e o ca
 A regra: ferramenta destrutiva falha fechada. Olhe para a entrada, não para onde ela aponta. Ambiguidade é erro. Falha parcial deixa o mundo como estava. E a mensagem final é parte da segurança.
 
 Quando não sabe o que fazer, a coisa mais segura que uma ferramenta de destruição pode fazer é nada.
+
+## Notas de produção
+
+- Trilha: eletrônica tensa e baixa; efeito de "explosão de energia" curto na abertura (referência à animação do Hakai, sem usar áudio de Dragon Ball).
+- Sem convidados.
+- Cortes possíveis: o trecho dos argumentos sem aspas funciona sozinho como clipe de 40 segundos.
+- Links para a descrição: https://github.com/juninmd/Hakai e os commits citados no post.

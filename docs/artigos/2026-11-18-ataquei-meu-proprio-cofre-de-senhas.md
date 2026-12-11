@@ -3,6 +3,7 @@ title: "Ataquei meu próprio gerenciador de senhas (e ele perdeu 14 vezes)"
 description: "Ler o código não prova que uma defesa aguenta. No Bunker, meu substituto do LastPass, eu coloquei a extensão para apanhar de uma página hostil e de um ladrão de disco. Saíram 14 achados, um crítico."
 date: 2026-11-18
 categoria: artigos
+formato: analise
 tags: [bunker, seguranca, senhas, extensao, testes, side-project]
 status: publicado
 ia: true

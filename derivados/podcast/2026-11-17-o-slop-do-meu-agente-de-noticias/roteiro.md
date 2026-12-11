@@ -37,3 +37,10 @@ Três ideias: leia a saída como leitor. Cota gera enchimento. E o que dá para 
 Ah, e sim: o texto deste episódio também nasceu de IA. A diferença é que aqui nada vai ao ar sem eu ler antes.
 
 [Vinheta de saída]
+
+## Notas de produção
+
+- Trilha: lo-fi instrumental leve, volume baixo sob a fala; sobe só na abertura e no fechamento.
+- Sem convidados.
+- Cortes possíveis para redes (até 60 s): Bloco 1 (título mentindo) e Bloco 3 (VS Code 1.131 x 1.132).
+- Na descrição do episódio, linkar o post e o relatório `docs/EDITORIAL-REVIEW.md` do evo-agent.

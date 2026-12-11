@@ -3,6 +3,7 @@ title: "Meu gerador de .gitignore apagava o que eu escrevia à mão"
 description: "Desde 2018 o gign reescrevia o .gitignore inteiro e jogava fora as regras que eu tinha acrescentado. Em quatro dias de novembro, três correções mostraram que arquivo gerado que gente edita precisa de fronteira, não de boa intenção."
 date: 2026-11-25
 categoria: artigos
+formato: bug
 tags: [gign, gitignore, cli, typescript, agentes-de-ia, arquivos-gerados]
 status: publicado
 ia: true

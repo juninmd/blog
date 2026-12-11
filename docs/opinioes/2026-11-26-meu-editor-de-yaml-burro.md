@@ -3,6 +3,7 @@ title: "Prefiro meu editor de YAML burro, mesmo depois de dois bugs"
 description: "No ghcr-forge eu troco a tag da imagem no values.yaml editando uma linha, sem parser, para o diff do GitOps continuar legível. Em novembro essa escolha me custou duas correções. Continuo achando que ela estava certa, com uma condição."
 date: 2026-11-26
 categoria: opinioes
+formato: decisao
 tags: [ghcr-forge, yaml, gitops, argocd, kubernetes, ci, agentes-de-ia]
 status: publicado
 ia: true

@@ -3,6 +3,7 @@ title: "O Promise.all desiste, mas não cancela"
 description: "No nerd-watch, quando a temporada 1 de uma série falhava na TMDB, o erro chegava na hora, mas as outras 19 temporadas continuavam sendo buscadas para ninguém. Rejeitar não é parar: quem escreve o limitador de concorrência tem que decidir o que acontece depois do primeiro erro."
 date: 2026-12-10
 categoria: opinioes
+formato: bug
 tags: [nerd-watch, typescript, bun, concorrencia, promises, testes]
 status: publicado
 ia: true

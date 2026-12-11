@@ -23,3 +23,10 @@ Em 20 de novembro entrou o rekeyVault: lê com a chave velha, re-cifra com a nov
 ## Fechamento (4:00–5:00)
 
 Três lições: mensagem de sucesso não é prova de sucesso. Em troca de chave, lê com a velha, grava com a nova, só então troca. E o teste que importa é o que quebra a escrita de propósito.
+
+## Notas de produção
+
+- Trilha: som de cadeado fechando na abertura e no fechamento.
+- Sem convidados.
+- Corte para Shorts: "o bug do conserto" (2:40–4:00).
+- Fontes: commits b8672a8, 070c5d1 e 5a8361a em github.com/juninmd/2fac.

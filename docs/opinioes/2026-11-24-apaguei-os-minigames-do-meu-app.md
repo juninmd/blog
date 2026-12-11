@@ -3,6 +3,7 @@ title: "Apaguei os minigames do meu app de etanol ou gasolina"
 description: "Durante nove meses um agente de IA adicionou um minigame por semana ao meu app de combustível. Ele abria e fechava no Android. Apaguei quase 58 mil linhas e ele finalmente passou a responder a única pergunta que importa."
 date: 2026-11-24
 categoria: opinioes
+formato: decisao
 tags: [etanol-gasolina, react-native, expo, anp, agentes-de-ia, side-project]
 status: publicado
 ia: true

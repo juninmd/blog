@@ -3,6 +3,7 @@ title: Li 31 edições do meu agente de notícias e achei slop
 description: O que aprendi auditando um mês de textos gerados pelo evo-agent, e as travas que coloquei para a IA não inventar título nem repetir pauta.
 date: 2026-11-17
 categoria: artigos
+formato: analise
 tags: [ia, agentes, jornalismo-automatizado, evo-agent]
 status: publicado
 ia: true

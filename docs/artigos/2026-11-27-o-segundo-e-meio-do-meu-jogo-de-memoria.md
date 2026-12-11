@@ -3,6 +3,7 @@ title: "O segundo e meio que quebrou meu jogo de memória"
 description: "No Gintama-Genius, a próxima rodada começa 1,5 segundo depois de você acertar a sequência. Nessa janela cabiam três bugs: rodada fantasma em cima do menu, timer parado para sempre e pontos de graça. O problema não era o tempo, era o estado mentindo."
 date: 2026-11-27
 categoria: artigos
+formato: bug
 tags: [gintama-genius, react, jogos, maquina-de-estados, timers, testes, agentes-de-ia]
 status: publicado
 ia: true

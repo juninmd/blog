@@ -19,3 +19,9 @@ A fonte da Minha Entrada tinha um decodificador caseiro de HTML. Ele trocava `&a
 ## Fechamento (1min)
 
 Na mesma madrugada entraram mais dois consertos: o bot do Telegram passou a esperar 5 segundos depois de erro, e um evento de Curitiba parou de aparecer no radar de Franca. O que eu levo: cortar texto é escolher uma unidade, escape tem ordem, e texto bonito não prova nada.
+
+## Notas de produção
+
+- Trilha: lo-fi discreto; pausa curta depois de "meio emoji não é nada".
+- Sem convidados.
+- Fontes para a descrição: https://github.com/juninmd/role-radar/commit/45add8d, https://github.com/juninmd/role-radar/commit/738722f, https://github.com/juninmd/role-radar/commit/cb3258f, https://github.com/juninmd/role-radar/commit/9d125f1

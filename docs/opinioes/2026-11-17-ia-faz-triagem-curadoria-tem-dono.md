@@ -3,6 +3,7 @@ title: IA faz triagem. Curadoria tem dono.
 description: Meus agentes chamam o que fazem de "curadoria com IA". Acho que o nome está errado, e o nome errado muda o que a gente espera deles.
 date: 2026-11-17
 categoria: opinioes
+formato: ensaio
 tags: [ia, curadoria, jornalismo-automatizado, fast-news, evo-agent]
 status: publicado
 ia: true

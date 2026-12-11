@@ -19,4 +19,5 @@
 - [ ] Título e descrição bons
 - [ ] `autoria: ia` e roteiros com aviso de "roteirizado por IA"
 - [ ] `status: publicado` (ou `rascunho` se for só guardar)
-- [ ] Derivados: podcast / vídeo planejados?
+- [ ] Não repete tema, repositório, formato do post anterior nem fórmulas de fechamento (`npm run validar` confere)
+- [ ] Derivados: um `roteiro.md` por mídia, sem `notas.md`/`storyboard.md`

@@ -3,6 +3,7 @@ title: "No meu código, o dia acabava às 21h"
 description: "Em dois projetos diferentes, o vagas-franca e o Pobre Lingo, o mesmo bug: o 'hoje' era calculado em UTC. Em Franca, isso faz o dia virar às 21h. Uma vaga que encerrava hoje sumia três horas antes e a palavra do dia trocava antes da novela acabar."
 date: 2026-11-30
 categoria: artigos
+formato: bug
 tags: [vagas-franca, pobre-lingo, fuso-horario, utc, javascript, datas, testes]
 status: publicado
 ia: true

@@ -21,3 +21,17 @@ Formato YouTube com motion graphics, narração do Antonio. Duração estimada: 
 **[Cena 8]** As correções: tirar a pasta, opt-in nos pesos, proteger os ancestrais. E asserts no lugar de prosa.
 
 **[Cena 9]** Lixo é o que dá para recriar sem você. O resto não é do limpador decidir.
+
+## Storyboard
+
+| Cena | Visual | Texto na tela | Assets |
+|---|---|---|---|
+| 1 | Mapa do disco em blocos coloridos sendo sugado por um buraco negro | "o produto é apagar" | estética do README do faxina |
+| 2 | Linha `.gemini/tmp` entrando numa lista de caminhos | "tmp = temporário?" | cartão 19a33e2 |
+| 3 | A pasta abre e mostra `chats/` | "conversas, não cache" | caminho da doc do Gemini CLI |
+| 4 | Linha do AGENTS.md destacada | "Chat transcripts stay out" | trecho real do AGENTS.md |
+| 5 | Lista FORBIDDEN passando por `.gemini/tmp` sem acender | "o nome mentia" | trecho do teste |
+| 6 | Caixas de seleção marcadas sozinhas, depois desmarcadas | "pesos = opt-in" | cartão 5c72be8 |
+| 7 | Árvore `~/.config` com `gh` e `gcloud` dentro, cadeado aparecendo na raiz | "protege a mãe também" | cartão 11a45de |
+| 8 | Diff removendo a linha, `CHAT_STORES` aparecendo no teste | "prosa → assert" | cartão 9647060 |
+| 9 | Frase final centralizada | "lixo é o que dá para recriar" | — |

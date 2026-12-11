@@ -3,6 +3,7 @@ title: "As tags de uma letra"
 description: "No meu gerador de Shorts, a IA devia devolver as tags do vídeo como lista. Quando devolvia uma string, o spread do JavaScript quebrava a string em letras, e o sanitizador que eu tinha criado para proteger o upload aprovava cada uma delas. Na mesma noite, mais dois filtros que olhavam a forma e não o conteúdo."
 date: 2026-12-09
 categoria: artigos
+formato: bug
 tags: [shorts-generator, typescript, llm, validacao, youtube, casos-de-borda, testes]
 status: publicado
 ia: true

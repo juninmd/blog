@@ -29,3 +29,11 @@ Só que só umas 96 falas dizem quem fala no próprio nome. As outras cinco mil 
 ## Fechamento (4:20–5:00)
 
 A demo mais bonita costuma ser o pedaço mais fácil. Medir antes de prometer mostrou onde estava o problema. E o README diz a verdade: uma linha de 5.208. A próxima onda começa pelas 96 que já têm dono. O link do repositório está na descrição.
+
+## Notas de produção
+
+- Trilha: algo com clima de mistério anos 30, piano baixo, volume discreto.
+- Sem convidados.
+- Abrir com o MP3 de comparação do repositório (staging/poc-line-01/comparacao-poirot-original-vs-ia.mp3). Uso só ilustrativo e curto; confirmar antes de publicar, já que a voz é do ator original.
+- Cortes possíveis para short: "clonar é um comando, saber qual voz é o projeto" (Bloco 4).
+- Links na descrição: https://github.com/juninmd/motoe-ptbr-mod e o post no blog.

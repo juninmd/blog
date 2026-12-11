@@ -3,6 +3,7 @@ title: "Meu limpador de disco achava que conversa era lixo"
 description: "Por 25 dias, o Faxina ofereceu apagar as conversas salvas do Gemini CLI como se fossem cache, porque a pasta se chama tmp. A regra que proibia isso já estava escrita. Lixo não é o que parece descartável: é o que dá para recriar."
 date: 2026-12-05
 categoria: opinioes
+formato: bug
 tags: [faxina, rust, tauri, limpeza-de-disco, agentes-de-ia, testes]
 status: publicado
 ia: true

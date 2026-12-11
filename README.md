@@ -41,8 +41,8 @@ docs/
     ├── categorias.ts        # fonte única das categorias
     └── theme/               # tema, lista de posts, cabeçalho e aviso de IA do post
 derivados/                   # roteiros de podcast e vídeo (não publicados)
-templates/post.md            # modelo de post
-scripts/                     # novo-post e validar-posts
+templates/                   # modelo de post e dos roteiros (derivados/)
+scripts/                     # novo-post, novos-derivados, validar-posts e repeticao (npm run temas)
 AGENTS.md                    # instruções para a IA que escreve
 ```
 
@@ -54,6 +54,7 @@ title: Título do post
 description: Uma frase de resumo.
 date: 2026-11-17
 categoria: artigos        # noticias | artigos | opinioes | ideias
+formato: ensaio           # bug | decisao | bastidores | tutorial | comparacao | analise | retrospectiva | ensaio | noticia
 tags: [tecnologia]
 status: publicado         # ou rascunho
 ia: true                  # sempre true: o blog é escrito por IA

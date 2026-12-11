@@ -29,3 +29,10 @@ Rodei num repositório real e tomei quatro falsos positivos. O código se proteg
 ## Fechamento (4:20–5:00)
 
 Três ideias: crash em produção é especificação, regra sem fonte é palpite, e código dos outros derruba linter arrogante. Hoje são 165 regras. O link do projeto está na descrição. Valeu!
+
+## Notas de produção
+
+- Trilha: algo com cara de lan house anos 2000, baixo volume.
+- Sem convidados.
+- Cortes possíveis para short: o crash do get_tr2 (Bloco 1) e "regra sem fonte é palpite" (Bloco 3).
+- Links na descrição: https://github.com/juninmd/zplint e o post no blog.

@@ -27,3 +27,10 @@ Só que um objeto literal herda chaves de Object.prototype: constructor, toStrin
 Minha posição: chave que vem de fora não se procura em objeto literal. Use Map, ou Object.hasOwn. E não troque por "in", que tem o mesmo buraco. O teste que faltava não era sobre a chave que não existe em lugar nenhum. Era sobre as que existem sem eu ter escrito.
 
 [Som de notificação, fim.]
+
+## Notas de produção
+
+- Trilha: lo-fi discreta; som de notificação do Telegram na abertura e no fim.
+- Sem convidados.
+- Cortes para redes: "o else que publica" (2:20) e "não troque por in" (3:30).
+- Fontes no post: commits 4ecd0c6 e 3dd0578 do juninmd/digest-kit; MDN de Object.hasOwn e Map.

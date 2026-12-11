@@ -3,6 +3,7 @@ title: "A miniatura atrasada que liberava a vaga da pasta nova"
 description: "No Vislo, coloquei uma fila de no máximo 8 miniaturas em voo para a galeria parar de perder células. Três dias depois descobri que uma resposta atrasada da pasta anterior abria uma nona vaga. O conserto foi lembrar de que geração cada pedido era."
 date: 2026-12-03
 categoria: artigos
+formato: bug
 tags: [vislo, tauri, typescript, concorrencia, testes, galeria]
 status: publicado
 ia: true

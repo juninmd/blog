@@ -3,6 +3,7 @@ title: "constructor não é um modo"
 description: "No digest-kit, a CLI tinha uma regra clara: argumento desconhecido vira erro, não um ciclo completo que manda digest para o Telegram. Só que 'constructor', 'toString' e '__proto__' passavam pela porta, porque eu usei um objeto literal como dicionário. Objeto não é dicionário."
 date: 2026-12-11
 categoria: opinioes
+formato: bug
 tags: [digest-kit, typescript, bun, javascript, cli, prototype]
 status: publicado
 ia: true

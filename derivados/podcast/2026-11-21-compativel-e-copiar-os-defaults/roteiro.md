@@ -29,3 +29,11 @@ Mas nem tudo se copia. Cenário com limite de câmera invertido derrubava a luta
 ## Fechamento (4:20–5:00)
 
 Minha posição: o formato é o contrato escrito, o comportamento do programa original é o contrato que vale. Implementar o primeiro dá um README bonito. O segundo é o que faz o lutador soltar o soco. O texto completo, com os links de cada correção, está no blog.
+
+## Notas de produção
+
+- Trilha: chiptune de jogo de luta arcade, volume baixo.
+- Sem convidados.
+- Efeito sonoro de "soco que não sai" (whoosh vazio) na abertura e no fechamento.
+- Corte para short: "o formato é o contrato escrito, o comportamento é o contrato que vale" (Fechamento).
+- Links na descrição: https://github.com/juninmd/ultimate-mugen, https://juninmd.github.io/ultimate-mugen/ e o post no blog.

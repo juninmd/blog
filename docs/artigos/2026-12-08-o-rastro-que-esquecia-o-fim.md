@@ -3,6 +3,7 @@ title: "O rastro que esquecia o fim"
 description: "No Perto, o app de localização da família, o rastro tinha um teto de 5000 pontos. Só que a consulta guardava os 5000 mais antigos, e quem abria o rastro de um dia longo via o começo do caminho e perdia as últimas horas. No mesmo dia, outro erro de borda: coordenadas com 60 segundos de arco."
 date: 2026-12-08
 categoria: artigos
+formato: bug
 tags: [family-location, perto, sqlite, limites, arredondamento, casos-de-borda]
 status: publicado
 ia: true

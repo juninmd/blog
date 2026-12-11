@@ -3,6 +3,7 @@ title: "Silêncio não é saúde: minha ferramenta de diagnóstico mentia quando
 description: "O why-is-my-pod-sad dizia que um pod estava bem quando, na verdade, nem tinha conseguido ler os eventos dele. Uma ferramenta de diagnóstico que não sabe precisa dizer que não sabe."
 date: 2026-11-22
 categoria: opinioes
+formato: bug
 tags: [why-is-my-pod-sad, kubernetes, diagnostico, cli, side-project]
 status: publicado
 ia: true

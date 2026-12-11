@@ -3,6 +3,7 @@ title: "Canto: o widget de canto de tela que virou quase um sistema operacional"
 description: "474 commits em pouco mais de dois meses, um cofre cifrado em Rust, alertas que a webview dormia e perdia, e a pergunta que ainda não respondi: quando parar de adicionar abas."
 date: 2026-11-17
 categoria: artigos
+formato: bastidores
 tags: [canto-widget, tauri, rust, seguranca, produtividade, side-project]
 status: publicado
 ia: true

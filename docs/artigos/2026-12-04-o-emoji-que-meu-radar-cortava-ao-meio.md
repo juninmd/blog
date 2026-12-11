@@ -3,6 +3,7 @@ title: "O emoji que meu radar cortava ao meio"
 description: "Numa madrugada, o Rolê Radar ganhou dois consertos de uma linha sobre texto: um corte de 2000 caracteres que partia emoji no meio e um decodificador de HTML que desfazia escape demais. Os dois nascem da mesma ideia errada: achar que string é uma fila simples de letras."
 date: 2026-12-04
 categoria: artigos
+formato: bug
 tags: [role-radar, typescript, bun, unicode, html, scraping]
 status: publicado
 ia: true

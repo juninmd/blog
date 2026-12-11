@@ -23,3 +23,10 @@ Instante e data de calendário são coisas diferentes. Quando o fuso importa, es
 ## Fechamento (4:50–5:00)
 
 Se você vir toISOString ponto slice zero dez num diff, pergunta: isso é um instante ou um dia? E se for um dia, de quem?
+
+## Notas de produção
+
+- Trilha: relógio ao fundo na abertura; corte seco quando chegar "21h".
+- Sem convidados.
+- Cortes para redes: "o dia acabava às 21h" (0:00–0:40) e "vaga que sumia três horas antes" (0:40–2:20).
+- Fontes citadas no episódio: commits 9ac9de3 (vagas-franca) e 04d4a9b, b766f2f (pobre-lingo); MDN sobre toISOString.

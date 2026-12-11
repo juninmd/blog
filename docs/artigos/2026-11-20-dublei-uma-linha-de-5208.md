@@ -3,6 +3,7 @@ title: "Dublei uma linha de 5.208. Essa foi a parte fácil"
 description: "Clonei a voz do Poirot e fiz ele falar português numa prova de conceito para Murder on the Orient Express. Funcionou de primeira. Aí fui fazer as contas do resto e descobri que o problema nunca foi a voz."
 date: 2026-11-20
 categoria: artigos
+formato: bastidores
 tags: [motoe-ptbr-mod, dublagem, tts, clonagem-de-voz, unity, side-project]
 status: publicado
 ia: true

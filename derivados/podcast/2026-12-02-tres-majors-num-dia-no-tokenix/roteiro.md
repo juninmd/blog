@@ -31,3 +31,9 @@ No dia 1º de dezembro, o tokenix, minha CLI em Rust que economiza token de agen
 ## Fechamento (1min)
 
 Ferramenta de agente tem a tentação de crescer para os lados, porque tudo parece útil. Mas recurso que ninguém mede vira crença. O tokenix de hoje faz menos coisa do que o de ontem, e eu nunca gostei tanto dele.
+
+## Notas de produção
+
+- Trilha: lo-fi calma, com corte seco em "quase tudo foi remoção".
+- Sem convidados.
+- Corte curto para redes: Bloco 3 (o grafo que achava que `path` era o centro do projeto).
