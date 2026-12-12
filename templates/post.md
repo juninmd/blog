@@ -13,15 +13,6 @@ autoria: ia # obrigatório: o blog é 100% escrito por IA (em nome do Antonio)
 autor: Antonio
 fontes: [] # links usados (obrigatório em noticias)
 # capa: /imagens/slug.jpg
-derivados:
-  podcast:
-    status: nao-planejado # nao-planejado | planejado | roteiro | gravado | publicado
-    # roteiro: derivados/podcast/AAAA-MM-DD-slug/roteiro.md
-    # url: https://...
-  video:
-    status: nao-planejado # nao-planejado | planejado | roteiro | renderizado | publicado
-    # roteiro: derivados/video/AAAA-MM-DD-slug/roteiro.md
-    # url: https://youtube.com/watch?v=...
 ---
 
 Texto do post em Markdown.

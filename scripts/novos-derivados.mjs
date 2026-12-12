@@ -27,9 +27,10 @@ for (const tipo of tipos) {
   )
   // Liga o roteiro no frontmatter (status: roteiro) sem reescrever o resto do YAML.
   const bloco = new RegExp(`(\\n  ${tipo}:\\n)((?:    .*\\n)*)`)
-  novo = bloco.test(novo)
-    ? novo.replace(bloco, (_, cab) => `${cab}    status: roteiro\n    roteiro: ${destino}\n`)
-    : novo.replace(/\n---\n/, `\nderivados:\n  ${tipo}:\n    status: roteiro\n    roteiro: ${destino}\n---\n`)
+  const item = `  ${tipo}:\n    status: roteiro\n    roteiro: ${destino}\n`
+  if (bloco.test(novo)) novo = novo.replace(bloco, (_, cab) => `${cab}    status: roteiro\n    roteiro: ${destino}\n`)
+  else if (/\nderivados:\n/.test(novo)) novo = novo.replace(/\nderivados:\n/, () => `\nderivados:\n${item}`)
+  else novo = novo.replace(/\n---\n/, () => `\nderivados:\n${item}---\n`)
   console.log(destino)
 }
 writeFileSync(post, novo)
