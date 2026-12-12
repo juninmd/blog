@@ -2,6 +2,8 @@
 
 Material de apoio para transformar posts em **podcast** e **vídeo com motion no YouTube**. Nada aqui é publicado no site.
 
+> **Desde 12/12/2026 os posts novos não geram roteiros:** o Antonio não vai lançar podcast nem vídeo. Esta pasta guarda os roteiros antigos. Roteiro novo só quando ele pedir, com `derivados_pedido` no frontmatter do post (o `npm run validar` reprova sem isso).
+
 ```
 derivados/
 ├── podcast/AAAA-MM-DD-slug/

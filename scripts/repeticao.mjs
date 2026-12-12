@@ -173,9 +173,15 @@ export function verificarRepeticao(posts = lerPosts()) {
       if (m) erro(`expressão repetida entre posts: "${m[0]}" (lista de tiques em scripts/repeticao.mjs)`)
     }
 
-    // 6. derivados: um roteiro por mídia, sem arquivos paralelos
+    // 6. derivados: desde 12/12/2026 o Antonio não lança podcast nem vídeo. Só com pedido dele
+    //    (`derivados_pedido: "<quando/onde pediu>"`), e aí um roteiro.md por mídia.
     for (const tipo of ['podcast', 'video']) {
       const pasta = `derivados/${tipo}/${p.slug}`
+      const temFm = p.fm.derivados?.[tipo] && p.fm.derivados[tipo].status !== 'nao-planejado'
+      if ((existsSync(pasta) || temFm) && !p.fm.derivados_pedido) {
+        erro(`não gere ${tipo}: os posts novos não têm roteiros (só com "derivados_pedido" quando o Antonio pedir)`)
+        continue
+      }
       if (!existsSync(pasta)) continue
       const extras = readdirSync(pasta).filter((f) => f !== 'roteiro.md')
       if (extras.length) erro(`${pasta} deve ter só roteiro.md (notas/storyboard vão dentro dele): ${extras.join(', ')}`)
