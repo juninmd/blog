@@ -8,12 +8,12 @@ A arquitetura e o tema (paleta "Sódio": asfalto escuro com uma luz quente) vêm
 
 ## 🤖 100% escrito por IA (e assumido)
 
-**Todos os posts e os roteiros de podcast e vídeo deste blog são escritos por IA.** É como se o meu Claude Code imaginasse como eu escreveria cada artigo, citando as experiências reais que tive com os meus projetos (os repositórios públicos em [github.com/juninmd](https://github.com/juninmd)). O texto fica em primeira pessoa porque as experiências são minhas, mas a autoria por IA é declarada:
+**Todos os posts deste blog são escritos por IA.** É como se o meu Claude Code imaginasse como eu escreveria cada artigo, citando as experiências reais que tive com os meus projetos (os repositórios públicos em [github.com/juninmd](https://github.com/juninmd)). O texto fica em primeira pessoa porque as experiências são minhas, mas a autoria por IA é declarada:
 
 - aviso em destaque na home e em [Sobre](docs/sobre.md);
-- aviso automático no topo de todo post (componente `AvisoIA`, sem editar post a post);
+- aviso automático no topo de todo post (componente `AvisoIA`, sem editar post a post) e selo na home;
 - campo `autoria: ia` no frontmatter, conferido pelo `npm run validar`;
-- aviso falado/na tela no começo de cada roteiro de podcast e vídeo.
+- aviso no começo de cada roteiro antigo de podcast e vídeo (em `derivados/`).
 
 ## 🔁 Como os posts nascem
 
@@ -34,12 +34,14 @@ docs/
 ├── noticias/  artigos/  opinioes/  ideias/
 │   ├── index.md             # lista da categoria
 │   └── AAAA-MM-DD-slug.md   # posts
+├── projetos.md             # posts agrupados por repositório
 ├── sobre.md
 ├── public/                  # imagens e arquivos estáticos
 └── .vitepress/
     ├── config.ts            # site, menu, exclusão de rascunhos
     ├── categorias.ts        # fonte única das categorias
-    └── theme/               # tema, lista de posts, cabeçalho e aviso de IA do post
+    ├── capa.ts              # escolhe a imagem de capa/prévia de cada post
+    └── theme/               # tema, lista de posts, cabeçalho, aviso de IA, continue lendo e projetos
 derivados/                   # roteiros de podcast e vídeo (não publicados)
 templates/                   # modelo de post e dos roteiros (derivados/)
 scripts/                     # novo-post, novos-derivados, validar-posts e repeticao (npm run temas)
@@ -61,21 +63,20 @@ ia: true                  # sempre true: o blog é escrito por IA
 autoria: ia               # obrigatório (validado); mostra o aviso de IA no post
 autor: Antonio
 fontes: []                # obrigatório em notícias
-derivados:
-  podcast: { status: nao-planejado }
-  video:   { status: nao-planejado }
 ---
 ```
 
+## 📡 Para quem lê
+
+- **Home:** o post mais recente em destaque, com a capa, logo na primeira tela.
+- **Prévia de link:** toda página tem tags Open Graph; a imagem do post é `capa:` do frontmatter ou, sem ela, o primeiro cartão de commit citado no texto (`docs/.vitepress/capa.ts`).
+- **Feed RSS** em `/feed.xml` e **sitemap** em `/sitemap.xml`, gerados no build.
+- **Continue lendo:** no fim de cada post, o anterior, o próximo e até 3 posts com tags em comum.
+- **Projetos** (`/projetos`): os posts agrupados por repositório principal, com a mesma regra do `npm run temas`.
+
 ## 🎧 Podcast e 🎬 YouTube
 
-Todo post pode virar episódio de podcast ou vídeo com motion. A estrutura está pronta, a geração ainda não:
-
-- O progresso fica em `derivados.podcast` e `derivados.video` no frontmatter.
-- Roteiros e storyboards vão em `derivados/podcast/<slug>/` e `derivados/video/<slug>/`.
-- Com `url` preenchida, o post mostra o link para ouvir ou assistir.
-
-Detalhes em [derivados/README.md](derivados/README.md).
+Desde 12/12/2026 não há mais roteiros: o blog é só texto. Os roteiros antigos ficam em `derivados/` ([derivados/README.md](derivados/README.md)).
 
 ## 🚀 Rodando localmente
 
