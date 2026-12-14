@@ -2,23 +2,16 @@
 layout: home
 hero:
   name: Blog do Antonio
-  text: Notícias, artigos, opiniões e ideias
-  tagline: 100% escrito e roteirizado por IA, a partir das minhas experiências reais. Revisado por outro agente de IA antes de publicar.
-  actions:
-    - theme: brand
-      text: Artigos
-      link: /artigos/
-    - theme: alt
-      text: Sobre o blog
-      link: /sobre
+  text: Histórias reais dos meus projetos
+  tagline: Um post por dia sobre o que aconteceu nos meus repositórios do GitHub, escrito e revisado por IA.
 ---
 
-<div class="vp-doc" style="max-width: 1152px; margin: 0 auto; padding: 0 24px 64px;">
+<div class="vp-doc home-posts">
 
-<AvisoIA />
+<AvisoIA selo />
 
-## Últimos posts
+<PostList :limite="10" destaque />
 
-<PostList :limite="10" />
+[Todos os projetos](/projetos) · [Artigos](/artigos/) · [Opiniões](/opinioes/) · [Sobre o blog](/sobre)
 
 </div>

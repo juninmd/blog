@@ -80,6 +80,20 @@ const dataDe = (fm) => (fm.date instanceof Date ? fm.date.toISOString().slice(0,
 const dias = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5)
 
 /** Lê todos os posts (inclusive rascunhos) em ordem de data. */
+// Repositórios do juninmd citados no post (fontes + texto) e o principal: `repo:` no frontmatter
+// ou o mais citado. O site usa a mesma regra na página Projetos (docs/.vitepress/theme/posts.data.ts).
+export function reposDoPost(fm, content) {
+  const links = JSON.stringify(fm.fontes ?? []) + '\n' + content
+  const cont = new Map()
+  for (const m of links.matchAll(/github\.com\/juninmd\/([A-Za-z0-9_.-]+)/g)) {
+    const r = m[1].replace(/\.git$/, '')
+    if (r !== 'blog') cont.set(r, (cont.get(r) ?? 0) + 1)
+  }
+  const repos = [...cont.keys()]
+  const repo = fm.repo ?? [...cont].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null
+  return { repos, repo }
+}
+
 export function lerPosts() {
   const posts = []
   for (const categoria of categorias) {
@@ -94,13 +108,7 @@ export function lerPosts() {
       }
       const slug = arquivo.replace(/\.md$/, '')
       const links = JSON.stringify(fm.fontes ?? []) + '\n' + content
-      const cont = new Map()
-      for (const m of links.matchAll(/github\.com\/juninmd\/([A-Za-z0-9_.-]+)/g)) {
-        const r = m[1].replace(/\.git$/, '')
-        if (r !== 'blog') cont.set(r, (cont.get(r) ?? 0) + 1)
-      }
-      const repos = [...cont.keys()]
-      const repo = fm.repo ?? [...cont].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null
+      const { repos, repo } = reposDoPost(fm, content)
       const commits = new Set(
         [...links.matchAll(/github\.com\/juninmd\/([A-Za-z0-9_.-]+)\/commit\/([0-9a-f]{7,40})/g)].map(
           (m) => `${m[1]}@${m[2].slice(0, 7)}`,
@@ -276,4 +284,5 @@ async function main() {
   }
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) await main()
+// Só roda o relatório quando chamado direto (`npm run temas`); importado por outro script ou pelo build, não.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main()
