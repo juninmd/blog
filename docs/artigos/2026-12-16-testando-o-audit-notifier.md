@@ -18,7 +18,7 @@ fontes:
   - https://github.com/juninmd/audit-notifier/commit/137aad6
   - https://github.com/juninmd/audit-notifier/commit/83b02f1
   - https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
-capa: /imagens/2026-12-16-testando-o-audit-notifier/term-lote.png
+capa: /imagens/2026-12-16-testando-o-audit-notifier/c0846f5.png
 ---
 
 O [audit-notifier](https://github.com/juninmd/audit-notifier) é um arquivo só de Python, sem nenhuma dependência fora da biblioteca padrão, que fica escutando o webhook de auditoria do kube-apiserver e manda para um chat do Telegram o que parece arriscado: `kubectl exec` num pod, alguém mexendo em RoleBinding, Secret lido em `kube-system`. O resto ele joga fora.
@@ -83,7 +83,29 @@ Agora monte um lote que misture o que deveria e o que não deveria virar alerta.
 8. um `delete` de pod no `kube-system`;
 9. um `delete` de pod no `apps`.
 
-Suba o espião e mande o lote:
+Este é o `lote.json` inteiro, um evento por linha, na ordem da lista:
+
+```json
+{"kind": "EventList", "apiVersion": "audit.k8s.io/v1", "items": [
+  {"stage": "RequestReceived", "verb": "create", "user": {"username": "junin"}, "objectRef": {"resource": "pods", "subresource": "exec", "namespace": "apps", "name": "api-7d9f8c6b5-x2k4m"}, "sourceIPs": ["10.0.4.18"], "requestReceivedTimestamp": "2026-12-16T07:04:31.512Z"},
+  {"stage": "ResponseComplete", "verb": "create", "user": {"username": "junin"}, "objectRef": {"resource": "pods", "subresource": "exec", "namespace": "apps", "name": "api-7d9f8c6b5-x2k4m"}, "sourceIPs": ["10.0.4.18"], "requestReceivedTimestamp": "2026-12-16T07:04:31.512Z"},
+  {"stage": "RequestReceived", "verb": "create", "user": {"username": "junin"}, "objectRef": {"resource": "pods", "subresource": "exec", "namespace": "apps", "name": "api-7d9f8c6b5-x2k4m"}, "sourceIPs": ["10.0.4.18"], "requestReceivedTimestamp": "2026-12-16T07:05:02.100Z"},
+  {"stage": "ResponseComplete", "verb": "get", "user": {"username": "system:serviceaccount:argocd:argocd-application-controller"}, "objectRef": {"resource": "secrets", "namespace": "argocd", "name": "argocd-secret"}, "sourceIPs": ["10.42.0.7"], "requestReceivedTimestamp": "2026-12-16T07:06:00Z"},
+  {"stage": "ResponseComplete", "verb": "get", "user": {"username": "junin"}, "objectRef": {"resource": "secrets", "namespace": "argocd", "name": "argocd-secret"}, "sourceIPs": ["10.0.4.18"], "requestReceivedTimestamp": "2026-12-16T07:06:10Z"},
+  {"stage": "ResponseComplete", "verb": "watch", "user": {"username": "junin"}, "objectRef": {"resource": "secrets", "namespace": "argocd"}, "sourceIPs": ["10.0.4.18"], "requestReceivedTimestamp": "2026-12-16T07:06:40Z"},
+  {"stage": "ResponseComplete", "verb": "patch", "user": {"username": "junin"}, "objectRef": {"resource": "pods", "subresource": "status", "namespace": "kube-system", "name": "coredns-abc"}, "sourceIPs": ["10.0.4.18"], "requestReceivedTimestamp": "2026-12-16T07:07:00Z"},
+  {"stage": "ResponseComplete", "verb": "delete", "user": {"username": "junin"}, "objectRef": {"resource": "pods", "namespace": "kube-system", "name": "coredns-abc"}, "sourceIPs": ["10.0.4.18"], "requestReceivedTimestamp": "2026-12-16T07:07:30Z"},
+  {"stage": "ResponseComplete", "verb": "delete", "user": {"username": "junin"}, "objectRef": {"resource": "pods", "namespace": "apps", "name": "api-7d9f8c6b5-x2k4m"}, "sourceIPs": ["10.0.4.18"], "requestReceivedTimestamp": "2026-12-16T07:08:00Z"}
+]}
+```
+
+Suba o espião num terminal e mande o lote de outro:
+
+```bash
+python3 espiao.py src/audit_notifier.py > espiao.log &
+curl -s -X POST localhost:8098/audit -d @lote.json
+grep -E "^(Operacao|Acao):" espiao.log
+```
 
 ![Saída real do terminal: o POST com 9 eventos responde notified 4, e o log do Telegram falso mostra quatro mensagens: shell no container (create pods/exec), secrets lido em namespace sensível duas vezes (get e watch) e escrita em namespace sensível (delete pods).](/imagens/2026-12-16-testando-o-audit-notifier/term-lote.png)
 
@@ -96,7 +118,7 @@ Nove entram, quatro saem. Dá para conferir cada descarte olhando o código, e v
 - **O 7 caiu por ruído.** `pods/status`, `events`, `endpoints` e `endpointslices` ficam de fora da regra genérica de escrita em namespace sensível; sem isso o `kube-system` falaria sozinho o dia todo.
 - **O 9 caiu porque `apps` não é sensível.** A lista é fixa: `kube-system`, `monitoring`, `argocd` e `databases`. Apagar um pod do meu app não é incidente; apagar o CoreDNS é.
 
-O texto de cada mensagem sai inteiro no log do espião. O primeiro alerta ficou assim:
+O texto de cada mensagem sai inteiro no log do espião. Rodando de novo com `GRAFANA_URL=https://grafana.example.internal` e `ARGOCD_URL=https://argocd.example.internal` (para não espalhar endereço de painel por aí), o primeiro alerta ficou assim:
 
 ```text
 [HIGH] KUBERNETES AUDIT ALERT
@@ -107,11 +129,11 @@ Namespace: apps
 Recurso: api-7d9f8c6b5-x2k4m
 IP origem: 10.0.4.18
 Quando: 16/12 07:04:31 UTC
-Grafana: https://grafana.antonio-code.duckdns.org
-ArgoCD: https://argocd.antonio-code.duckdns.org
+Grafana: https://grafana.example.internal
+ArgoCD: https://argocd.example.internal
 ```
 
-Os links de Grafana e ArgoCD são os padrões do meu cluster; troque por `GRAFANA_URL` e `ARGOCD_URL`.
+Sem essas duas variáveis, os links saem com os padrões do código, que apontam para o meu cluster; no seu, defina as duas. O IP `10.0.4.18` é o do exemplo do README, não de uma máquina real.
 
 ## 3. Vinte clientes que param no meio
 
