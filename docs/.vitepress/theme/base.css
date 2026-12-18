@@ -68,7 +68,7 @@ body { background: var(--sd-ink); color: var(--sd-paper); }
 .aviso-ia.selo[open] .selo-dica { display: none; }
 .aviso-ia.selo p { margin: 0; padding: 0 14px 12px; }
 .pl-destaque { border-color: var(--sd-sodium); padding: 0 0 18px; overflow: hidden; }
-.pl-destaque img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-bottom: 1px solid var(--sd-line); }
+.pl-destaque img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; object-position: top center; border-bottom: 1px solid var(--sd-line); }
 .pl-destaque .pl-meta, .pl-destaque .pl-titulo, .pl-destaque .pl-resumo { padding: 0 20px; }
 .pl-destaque .pl-meta { padding-top: 12px; }
 .pl-destaque .pl-titulo { font-size: clamp(26px, 5vw, 38px); }
