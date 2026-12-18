@@ -9,6 +9,12 @@ const statusDerivado = ['nao-planejado', 'planejado', 'roteiro', 'gravado', 'ren
 const autorias = ['ia'] // o blog é 100% escrito por IA
 const avisoIA = /(roteirizado|escrito|gerado) por IA/i
 const nomeValido = /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/
+// Data de calendário de verdade: "2026-13-99" e "2026-02-30" passariam só na regex e quebrariam o build.
+const dataValida = (s) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false
+  const d = new Date(`${s}T00:00:00Z`)
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s
+}
 
 const erros = []
 const avisos = []
@@ -33,8 +39,15 @@ for (const categoria of categorias) {
     if (!nomeValido.test(arquivo)) erro('nome deve ser AAAA-MM-DD-slug.md')
     if (!fm.title) erro('falta "title"')
     if (!fm.description) erro('falta "description"')
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) erro('"date" deve ser AAAA-MM-DD')
+    if (!dataValida(data)) erro('"date" deve ser uma data AAAA-MM-DD válida')
     else if (!arquivo.startsWith(data)) erro('a data do nome do arquivo difere de "date"')
+    // Imagens locais citadas no texto e a capa precisam existir em docs/public/.
+    const checarImagem = (src, origem) => {
+      if (typeof src !== 'string' || !src.startsWith('/imagens/')) return
+      if (!existsSync(`docs/public${src}`)) erro(`${origem} aponta para imagem inexistente: ${src}`)
+    }
+    checarImagem(fm.capa, '"capa"')
+    for (const m of content.matchAll(/!\[[^\]]*\]\(([^)\s]+)(?:\s+[^)]*)?\)/g)) checarImagem(m[1], 'imagem do post')
     if (fm.categoria !== categoria) erro(`"categoria" deve ser "${categoria}" (pasta do arquivo)`)
     if (!statusPost.includes(fm.status)) erro(`"status" deve ser ${statusPost.join(' | ')}`)
     if (typeof fm.ia !== 'boolean') erro('"ia" deve ser true ou false')

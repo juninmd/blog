@@ -6,7 +6,7 @@ import { createServer } from 'node:http'
 import { createReadStream, existsSync, mkdirSync, statSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
-import { dirname, extname, join } from 'node:path'
+import { dirname, extname, join, resolve, sep } from 'node:path'
 
 const args = process.argv.slice(2)
 const opcao = (nome, padrao) => {
@@ -25,15 +25,48 @@ if (!pasta || !saida) {
   process.exit(1)
 }
 
-const tipos = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.woff2': 'font/woff2' }
+const tipos = {
+  '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon', '.ttf': 'font/ttf', '.woff': 'font/woff', '.woff2': 'font/woff2',
+  '.txt': 'text/plain', '.xml': 'application/xml', '.map': 'application/json',
+}
+const raiz = resolve(pasta)
 const servidor = createServer((req, res) => {
-  let caminho = decodeURIComponent(req.url.split('?')[0])
+  let caminho
+  try {
+    caminho = decodeURIComponent(req.url.split('?')[0])
+  } catch {
+    res.writeHead(400, { 'content-type': 'text/plain' })
+    res.end('bad request')
+    return
+  }
   if (base && caminho.startsWith(base)) caminho = caminho.slice(base.length) || '/'
-  let arquivo = join(pasta, caminho)
-  if (!existsSync(arquivo) || statSync(arquivo).isDirectory()) arquivo = join(pasta, 'index.html')
+  // Só serve arquivos dentro da pasta do build (barra "..", caminhos absolutos e URLs malformadas).
+  const pedido = resolve(raiz, `.${caminho.startsWith('/') ? caminho : `/${caminho}`}`)
+  if (pedido !== raiz && !pedido.startsWith(raiz + sep)) {
+    res.writeHead(403, { 'content-type': 'text/plain' })
+    res.end('forbidden')
+    return
+  }
+  let arquivo = pedido
+  if (existsSync(arquivo) && statSync(arquivo).isDirectory()) arquivo = join(arquivo, 'index.html')
+  if (!existsSync(arquivo)) {
+    // Rota de SPA sem extensão cai no index.html; asset ausente é 404 de verdade.
+    if (extname(caminho)) {
+      res.writeHead(404, { 'content-type': 'text/plain' })
+      res.end('not found')
+      return
+    }
+    arquivo = join(raiz, 'index.html')
+  }
   res.writeHead(200, { 'content-type': tipos[extname(arquivo)] ?? 'application/octet-stream' })
   createReadStream(arquivo).pipe(res)
-}).listen(0)
+})
+await new Promise((pronto, falha) => {
+  servidor.once('error', falha)
+  servidor.listen(0, '127.0.0.1', pronto)
+})
 const porta = servidor.address().port
 
 const carregar = (de) => createRequire(de)('playwright')
