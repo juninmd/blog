@@ -44,7 +44,7 @@ docs/
     └── theme/               # tema, lista de posts, cabeçalho, aviso de IA, continue lendo e projetos
 derivados/                   # roteiros de podcast e vídeo (não publicados)
 templates/                   # modelo de post e dos roteiros (derivados/)
-scripts/                     # novo-post, novos-derivados, validar-posts e repeticao (npm run temas)
+scripts/                     # criação/validação de posts, repetição e geração de imagens de evidência
 AGENTS.md                    # instruções para a IA que escreve
 ```
 
@@ -72,7 +72,8 @@ fontes: []                # obrigatório em notícias
 - **Prévia de link:** toda página tem tags Open Graph; a imagem do post é `capa:` do frontmatter ou, sem ela, o primeiro cartão de commit citado no texto (`docs/.vitepress/capa.ts`).
 - **Feed RSS** em `/feed.xml` e **sitemap** em `/sitemap.xml`, gerados no build.
 - **Continue lendo:** no fim de cada post, o anterior, o próximo e até 3 posts com tags em comum.
-- **Projetos** (`/projetos`): os posts agrupados por repositório principal, com a mesma regra do `npm run temas`.
+- **Projetos** (`/projetos`): os posts agrupados por repositório principal, com a mesma regra do `npm run temas`, e filtro por projeto, título ou tag.
+- **Busca local:** botão **Buscar** (ou `Ctrl`/`Cmd` + `K`) indexa o texto dos posts no próprio site, sem serviço externo.
 
 ## 🎧 Podcast e 🎬 YouTube
 
@@ -83,11 +84,21 @@ Desde 12/12/2026 não há mais roteiros: o blog é só texto. Os roteiros antigo
 Requer Node.js 22+.
 
 ```bash
-npm install
-npm run dev                                   # http://localhost:5173
-npm run novo -- opinioes "Meu novo texto"     # cria post a partir do modelo
-npm run validar                               # confere o frontmatter (inclui autoria: ia)
-npm run build                                 # gera docs/.vitepress/dist
+npm ci
+npm run dev                                     # http://localhost:5173
+npm run validar                                 # frontmatter, autoria: ia e repetição entre posts
+npm run build                                   # gera docs/.vitepress/dist
+npm run temas -- --remoto                       # temas/repos já usados e formatos bloqueados
+npm run novo -- opinioes "Meu novo texto"       # cria post a partir do modelo
+```
+
+Ferramentas de imagem (precisam do Playwright com Chromium instalado):
+
+```bash
+npm run imagem-commit -- <clone> <sha> <saida.png> [dono/repo] [--sem-corpo]
+npm run print-ui -- <pasta-do-build> <saida.png> [--base /prefixo] [--clicar "Texto"] [--altura N]
+npm run print-terminal -- <saida.txt> <imagem.png> "<titulo>"
+npm run derivados -- docs/<categoria>/AAAA-MM-DD-slug.md   # só quando o Antonio pedir roteiros
 ```
 
 ## ⚙️ Primeira publicação

@@ -88,6 +88,17 @@ ${itens.join('\n')}
 
 const rss = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M6.2 19.8a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4ZM4 4.4V7.5c6.9 0 12.5 5.6 12.5 12.5h3.1C19.6 11.4 12.6 4.4 4 4.4Zm0 5.8v3.1A6.7 6.7 0 0 1 10.7 20h3.1A9.8 9.8 0 0 0 4 10.2Z"/></svg>'
 
+// O tema padrão do VitePress emite as fontes Inter (~650 KB) e pré-carrega a versão latina,
+// mas o tema já troca --vp-font-family-base/mono por Newsreader e JetBrains Mono.
+const semFontesInter = () => ({
+  name: 'sem-fontes-inter',
+  generateBundle(_opcoes: unknown, bundle: Record<string, unknown>) {
+    for (const arquivo of Object.keys(bundle)) {
+      if (/assets\/inter-[^/]+\.woff2$/.test(arquivo)) delete bundle[arquivo]
+    }
+  },
+})
+
 export default defineConfig({
   base,
   lang: 'pt-BR',
@@ -130,6 +141,7 @@ export default defineConfig({
     writeFileSync(join(siteConfig.outDir, 'feed.xml'), feed())
   },
   markdown: { image: { lazyLoading: true } },
+  vite: { plugins: [semFontesInter()] },
   themeConfig: {
     nav: [
       { text: 'Início', link: '/' },
@@ -139,13 +151,44 @@ export default defineConfig({
       { text: 'Projetos', link: '/projetos' },
       { text: 'Sobre', link: '/sobre' },
     ],
-    search: { provider: 'local' },
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: { buttonText: 'Buscar', buttonAriaLabel: 'Buscar' },
+          modal: {
+            displayDetails: 'Mostrar lista detalhada',
+            resetButtonTitle: 'Limpar busca',
+            backButtonTitle: 'Fechar busca',
+            noResultsText: 'Nenhum resultado para',
+            footer: {
+              selectText: 'para selecionar',
+              selectKeyAriaLabel: 'enter',
+              navigateText: 'para navegar',
+              navigateUpKeyAriaLabel: 'seta para cima',
+              navigateDownKeyAriaLabel: 'seta para baixo',
+              closeText: 'para fechar',
+              closeKeyAriaLabel: 'escape',
+            },
+          },
+        },
+      },
+    },
     outline: { label: 'Nesta página' },
     docFooter: { prev: 'Anterior', next: 'Próximo' },
     lastUpdated: { text: 'Atualizado em' },
+    notFound: {
+      title: 'PÁGINA NÃO ENCONTRADA',
+      quote: 'O link que você seguiu não existe ou mudou de lugar.',
+      linkLabel: 'Ir para a página inicial',
+      linkText: 'Voltar para o início',
+    },
+    skipToContentLabel: 'Pular para o conteúdo',
     returnToTopLabel: 'Voltar ao topo',
     sidebarMenuLabel: 'Menu',
     darkModeSwitchLabel: 'Tema',
+    lightModeSwitchTitle: 'Mudar para o tema claro',
+    darkModeSwitchTitle: 'Mudar para o tema escuro',
     socialLinks: [
       { icon: 'github', link: 'https://github.com/juninmd' },
       { icon: { svg: rss }, link: `${site}feed.xml`, ariaLabel: 'Assinar o feed RSS' },
