@@ -4,7 +4,19 @@ Blog pessoal com **notícias**, **artigos**, **opiniões** e **ideias**. Cada po
 
 🔗 **https://juninmd.github.io/blog/**
 
+![Página inicial do Blog do Antonio com o post mais recente em destaque](docs/evidence/site-home.png)
+
 A arquitetura e o tema (paleta "Sódio": asfalto escuro com uma luz quente) vêm de [Ecos de Baía Cinzenta](https://github.com/juninmd/ecos-de-baia-cinzenta).
+
+## 🔒 Guardrails no CI
+
+Os workflows em `.github/workflows/` usam os workflows reutilizáveis de `juninmd/base-actions@main`, com `permissions` mínimas no topo, `timeout-minutes` nos jobs e actions de terceiros fixadas por SHA de commit:
+
+- `validate.yml` (`pull_request`): build, lint e testes (quando existirem no `package.json`), auditoria de dependências e segredos do intervalo do PR.
+- `security.yml` (`push` na `main` e manual): varredura de segredos no histórico git com Gitleaks e TruffleHog.
+- `sast.yml` (`push` na `main` e manual): TruffleHog, Trivy, Semgrep e zizmor no filesystem atual.
+- `comments-scan.yml` (issues, PRs, reviews e manual): busca segredos em issues, pull requests, comentários e reviews.
+- `pages.yml`: roda `npm run validar` e o build do VitePress no PR e publica no GitHub Pages a cada merge na `main`.
 
 ## 🤖 100% escrito por IA (e assumido)
 
