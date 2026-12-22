@@ -144,4 +144,12 @@ Na tabela, o cabeçalho de seção da barra lateral está aprovado no tema escur
 
 O JSON não mudou, e os testes continuam verdes. Mudou quem está embaixo do texto, e isso o arquivo do tema não tem como contar.
 
+Dá para ensinar isso à lista, com o mesmo texto sobre o outro fundo:
+
+```python
+    ("sideBarSectionHeader.foreground", "sideBar.background", "sideBar.background"),
+```
+
+Com essa linha em `PARES`, o tema escuro ganha um `1.24  NÃO` e o claro continua aprovado, com 11,62.
+
 No meu caso, o próximo ajuste já tem endereço: um `sideBarSectionHeader.foreground` que passe sobre o verde **e** sobre o azul, para funcionar com a interface nova e com a antiga. O branco não serve, porque para em 3,61 no verde. O amarelo também não. Pela tabela lá de cima, nenhuma cor da bandeira passa nos dois, então quem vai ter que ceder é o fundo: com `#006b28` no cabeçalho, o amarelo dá 5,04 ali e 10,19 no azul.
