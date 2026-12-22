@@ -122,7 +122,7 @@ Abaixo está a paleta de comandos antes do `def4028` e no commit atual, em cada 
 
 ![Quatro recortes reais da paleta de comandos com a busca "color theme". No tema escuro, a linha selecionada passa de amarelo sobre verde-bandeira para amarelo sobre verde-escuro. No claro, as letras "Color Theme" da linha selecionada eram verde sobre verde, quase invisíveis, e passam a amarelas.](/imagens/2026-12-22-contraste-tema-bandeira/paleta-antes-e-depois.png)
 
-Repare no terceiro recorte, o tema claro antigo. A linha selecionada passava com folga, branco no verde a 5,49. O que sumia eram as letras que casaram com a busca, pintadas por outra chave, `list.highlightForeground`: verde-escuro sobre verde, 1,22. Um elemento da tela pode ter dois textos, e cada um pede seu par na lista. A chave que resolveu, `list.focusHighlightForeground`, nem existia no meu tema.
+Repare no terceiro recorte, o tema claro antigo. A linha selecionada passava com folga, branco no verde a 5,49. O que sumia eram as letras que casaram com a busca, pintadas por outra chave, `list.highlightForeground`: verde-escuro sobre verde, 1,22. Um elemento da tela pode ter dois textos, e cada um pede seu par na lista. A chave que resolveu, `list.focusHighlightForeground`, já existia na variante escura e faltava na clara.
 
 ## Fazer o número reprovar o PR
 
