@@ -27,13 +27,19 @@ const relacionados = computed(() => {
     .map((x) => x.p)
 })
 
+// Tag que só este post usa não leva a lugar nenhum: fica como texto.
+const quantos = (tag: string) => posts.filter((p) => p.repo && p.tags.includes(tag)).length
+
 const nomeCat = (c: string) => categorias[c as keyof typeof categorias]?.titulo ?? c
 </script>
 
 <template>
   <nav v-if="atual" class="continue" aria-label="Continue lendo">
     <div v-if="atual.tags.length" class="cl-tags">
-      <span v-for="t in atual.tags" :key="t">#{{ t }}</span>
+      <template v-for="t in atual.tags" :key="t">
+        <a v-if="quantos(t) > 1" :href="withBase(`/projetos?tag=${encodeURIComponent(t)}`)" :aria-label="`${quantos(t)} posts com a tag ${t}`">#{{ t }} <small>{{ quantos(t) }}</small></a>
+        <span v-else>#{{ t }}</span>
+      </template>
     </div>
     <div class="cl-vizinhos">
       <a v-if="anterior" :href="withBase(anterior.url)" class="cl-viz">
