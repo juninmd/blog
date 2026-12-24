@@ -16,6 +16,7 @@
   },
   "devDependencies": {
     "gray-matter": "4.0.3",
+    "sharp": "0.35.6",
     "vitepress": "1.6.4"
   },
   "overrides": {
