@@ -5,6 +5,7 @@ import matter from 'gray-matter'
 import { defineConfig, type HeadConfig } from 'vitepress'
 import { capaDe } from './capa'
 import { categorias } from './categorias'
+import { imagensWebp } from './webp'
 
 // No GitHub Pages o site vive em /<repo>/; o workflow informa o prefixo.
 const base = process.env.VITEPRESS_BASE || '/'
@@ -171,7 +172,7 @@ export default defineConfig({
     writeFileSync(join(siteConfig.outDir, 'feed.xml'), feed())
   },
   markdown: { image: { lazyLoading: true } },
-  vite: { plugins: [semFontesInter()] },
+  vite: { plugins: [semFontesInter(), imagensWebp(join(srcDir, 'public'))] },
   themeConfig: {
     nav: [
       { text: 'Início', link: '/' },
