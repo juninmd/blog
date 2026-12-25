@@ -85,7 +85,15 @@ O [5bd1ecf](https://github.com/juninmd/egrix/commit/5bd1ecf), de ontem, trocou o
 
 ## O teste que passava
 
-Faltava o `.env`. A regra genérica procura nomes como `api_key` ou `password`, um `=` ou `:`, uma aspa opcional e o valor. No arquivo, a aspa vem com uma barra na frente, `\"`, e a regra não previa a barra. Sem aspas ou com aspas simples, achava. Com aspas duplas, no `.env` ou num JSON de configuração, perdia.
+Faltava o `.env`. A regra genérica procura nomes como `api_key` ou `password`, um `=` ou `:`, uma aspa opcional e o valor. No arquivo, a aspa vem com uma barra na frente, `\"`, e a regra não previa a barra. O mesmo valor, escrito de cinco jeitos:
+
+| Como o agente imprimiu | 5045207 | a54d143 | v0.10.1 |
+| --- | --- | --- | --- |
+| `api_key = valor` | achou | achou | achou |
+| `api_key = 'valor'` | achou | achou | achou |
+| `api_key = "valor"` | **perdeu** | **perdeu** | achou |
+| `API_KEY="valor"` | **perdeu** | **perdeu** | achou |
+| `{"client_secret": "valor"}` | **perdeu** | **perdeu** | achou |
 
 O que me pegou é que havia um teste para isso. Desde o [primeiro commit do repositório](https://github.com/juninmd/egrix/commit/ff99915), os testes conferem que `api_key = "q8Zx..."` é encontrado, com aspas duplas e tudo. E ele sempre passou, porque entregava à regra o texto como eu o escreveria, não como o agente o grava.
 
