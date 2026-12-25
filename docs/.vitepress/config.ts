@@ -6,6 +6,7 @@ import { defineConfig, type HeadConfig } from 'vitepress'
 import { capaDe } from './capa'
 import { categorias } from './categorias'
 import { imagensComDimensoes } from './dimensoes'
+import { imagensWebp } from './webp'
 
 // No GitHub Pages o site vive em /<repo>/; o workflow informa o prefixo.
 const base = process.env.VITEPRESS_BASE || '/'
@@ -87,6 +88,27 @@ ${itens.join('\n')}
 `
 }
 
+// Dados do post para buscadores (schema.org). A autoria por IA vai declarada aqui também.
+function dadosDoPost(p: { nome: string; resumo: string; url: string; imagem: string; data: string; tags: string[] }): HeadConfig {
+  const dados = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: p.nome,
+    description: p.resumo,
+    image: p.imagem,
+    url: p.url,
+    mainEntityOfPage: p.url,
+    datePublished: p.data,
+    inLanguage: 'pt-BR',
+    keywords: p.tags.join(', '),
+    creditText: 'Escrito e revisado por IA',
+    publisher: { '@type': 'Person', name: 'Antonio', url: 'https://github.com/juninmd' },
+    isPartOf: { '@type': 'Blog', name: titulo, url: site },
+  }
+  // `<` escapado: um título com `</script>` não fecha a tag.
+  return ['script', { type: 'application/ld+json' }, JSON.stringify(dados).replace(/</g, '\\u003c')]
+}
+
 const rss = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M6.2 19.8a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4ZM4 4.4V7.5c6.9 0 12.5 5.6 12.5 12.5h3.1C19.6 11.4 12.6 4.4 4 4.4Zm0 5.8v3.1A6.7 6.7 0 0 1 10.7 20h3.1A9.8 9.8 0 0 0 4 10.2Z"/></svg>'
 
 // O tema padrão do VitePress emite as fontes Inter (~650 KB) e pré-carrega a versão latina,
@@ -115,27 +137,36 @@ export default defineConfig({
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap' }],
     ['meta', { name: 'theme-color', content: '#06080c' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    ['link', { rel: 'apple-touch-icon', href: `${base}apple-touch-icon.png` }],
     ['link', { rel: 'alternate', type: 'application/rss+xml', title: titulo, href: `${site}feed.xml` }],
   ],
-  // Prévia de link (Open Graph / Twitter) em toda página; posts levam a capa como imagem.
+  // Prévia de link (Open Graph / Twitter) em toda página: o post leva a capa, o resto leva a imagem do blog.
   transformHead({ pageData }): HeadConfig[] {
     const fm = pageData.frontmatter
     const post = Boolean(fm.categoria && fm.date) && !pageData.relativePath.endsWith('index.md')
     const capa = capas.get(pageData.relativePath)
     const nome = fm.title && !fm.layout ? fm.title : titulo
+    const url = absoluta(rota(pageData.relativePath))
+    const resumo = pageData.description || descricao
+    const imagem = absoluta(capa ?? '/previa.png')
     const tags: [string, string][] = [
       ['og:site_name', titulo],
       ['og:locale', 'pt_BR'],
       ['og:type', post ? 'article' : 'website'],
       ['og:title', nome],
-      ['og:description', pageData.description || descricao],
-      ['og:url', absoluta(rota(pageData.relativePath))],
+      ['og:description', resumo],
+      ['og:url', url],
+      ['og:image', imagem],
+      ['og:image:alt', capa ? `Imagem do post "${nome}"` : `${titulo}: histórias reais dos meus projetos no GitHub`],
     ]
     if (post) tags.push(['article:published_time', dia(fm.date)])
-    if (capa) tags.push(['og:image', absoluta(capa)], ['og:image:alt', `Imagem do post "${nome}"`])
     return [
       ...tags.map(([property, content]): HeadConfig => ['meta', { property, content }]),
-      ['meta', { name: 'twitter:card', content: capa ? 'summary_large_image' : 'summary' }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      // O mesmo post responde com e sem `.html`: diz ao buscador qual endereço vale.
+      ...(pageData.isNotFound ? [] : [['link', { rel: 'canonical', href: url }] as HeadConfig]),
+      ...(post ? [dadosDoPost({ nome, resumo, url, imagem, data: dia(fm.date), tags: fm.tags ?? [] })] : []),
     ]
   },
   buildEnd(siteConfig) {
@@ -145,7 +176,7 @@ export default defineConfig({
     image: { lazyLoading: true },
     config: (md) => imagensComDimensoes(md, join(srcDir, 'public')),
   },
-  vite: { plugins: [semFontesInter()] },
+  vite: { plugins: [semFontesInter(), imagensWebp(join(srcDir, 'public'))] },
   themeConfig: {
     nav: [
       { text: 'Início', link: '/' },

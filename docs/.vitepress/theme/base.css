@@ -76,7 +76,10 @@ body { background: var(--sd-ink); color: var(--sd-paper); }
 /* Fim do post: continue lendo */
 .continue { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--sd-line); }
 .cl-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; font: 12px var(--sd-mono); color: var(--sd-fog); }
-.cl-tags span { border: 1px solid var(--sd-line); border-radius: 99px; padding: 3px 10px; }
+.cl-tags :is(span, a) { border: 1px solid var(--sd-line); border-radius: 99px; padding: 3px 10px; }
+.cl-tags a { color: var(--sd-paper); border-color: var(--sd-fog); text-decoration: none; }
+.cl-tags a:is(:hover, :focus-visible) { color: var(--sd-sodium); border-color: var(--sd-sodium); }
+.cl-tags small { font-size: 11px; color: var(--sd-fog); }
 .cl-vizinhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
 .cl-viz { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--sd-line); border-radius: 14px; text-decoration: none !important; color: var(--sd-paper) !important; }
 .cl-viz:hover { border-color: var(--sd-sodium); }
