@@ -5,6 +5,7 @@ import matter from 'gray-matter'
 import { defineConfig, type HeadConfig } from 'vitepress'
 import { capaDe } from './capa'
 import { categorias } from './categorias'
+import { imagensComDimensoes } from './dimensoes'
 import { imagensWebp } from './webp'
 
 // No GitHub Pages o site vive em /<repo>/; o workflow informa o prefixo.
@@ -171,7 +172,10 @@ export default defineConfig({
   buildEnd(siteConfig) {
     writeFileSync(join(siteConfig.outDir, 'feed.xml'), feed())
   },
-  markdown: { image: { lazyLoading: true } },
+  markdown: {
+    image: { lazyLoading: true },
+    config: (md) => imagensComDimensoes(md, join(srcDir, 'public')),
+  },
   vite: { plugins: [semFontesInter(), imagensWebp(join(srcDir, 'public'))] },
   themeConfig: {
     nav: [
